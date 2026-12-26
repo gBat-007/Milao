@@ -23,7 +23,7 @@ struct Member: Codable, Identifiable, Equatable, Hashable {
         self.id = user.uid
         self.name = user.displayName ?? "Unknown User"
         self.locationPlaceID = locationPlaceID
-        self.profilePhotoURL = user.photoURL?.absoluteString
+        self.profilePhotoURL = user.photoURL?.absoluteString ?? "https://support.apple.com/content/dam/edam/applecare/images/en_US/psp/psp_heroes/support-home-apple-logo-circle-blue.png"
         self.eventIDs = [] // Start with no events
     }
     

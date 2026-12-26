@@ -100,7 +100,7 @@ struct AllSettingsView: View {
         NavigationStack {
             Form {
                 Section("Your Name") {
-                    Text(viewModel.displayName)
+                    Text(UserDefaults.standard.string(forKey: "username") ?? viewModel.displayName)
                 }
                 
                 Section("Manage Account") {

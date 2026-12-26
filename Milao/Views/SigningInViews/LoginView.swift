@@ -1,4 +1,5 @@
 import SwiftUI
+import _AuthenticationServices_SwiftUI
 internal import Combine
 import FirebaseDatabase
 import FirebaseAuth
@@ -26,6 +27,7 @@ struct LoginView: View {
               print(error.localizedDescription)
           }
           UserDefaults.standard.set(viewModel.user!.uid, forKey: "userID")
+          UserDefaults.standard.set(viewModel.displayName, forKey: "username")
           dismiss()
       }
     }
@@ -33,7 +35,14 @@ struct LoginView: View {
 
   var body: some View {
     VStack {
-
+        SignInWithAppleButton { request in
+            viewModel.handleSignInWithAppleRequest(request)
+        } onCompletion: { result in
+            viewModel.handleSignInWithAppleCompletion(result)
+        }
+        .buttonStyle(.glassProminent)
+        .cornerRadius(20)
+        .frame(height: 46)
       Button(action: signInWithGoogle) {
           HStack{
               Image("Google")
